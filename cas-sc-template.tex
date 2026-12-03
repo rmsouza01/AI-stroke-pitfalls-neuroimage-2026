@@ -1,0 +1,884 @@
+%% 
+%% Copyright 2019-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'CAS Bundle'.
+%% --------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3c of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'CAS Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for cas-sc documentclass for 
+%% double column output.
+
+\documentclass[a4paper,fleqn]{cas-sc}
+
+% If the frontmatter runs over more than one page
+% use the longmktitle option.
+
+%\documentclass[a4paper,fleqn,longmktitle]{cas-sc}
+
+%\usepackage[numbers]{natbib}
+%\usepackage[authoryear]{natbib}
+\usepackage[authoryear]{natbib}
+\usepackage{threeparttable}
+\usepackage{float}
+
+\graphicspath{ {./figs/} }
+
+%%%Author macros
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+%%%
+
+% Uncomment and use as if needed
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newdefinition{rmk}{Remark}
+%\newproof{pf}{Proof}
+%\newproof{pot}{Proof of Theorem \ref{thm}}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+% Short title
+\shorttitle{}    
+
+% Short author
+\shortauthors{Abouyoussef et al.}  
+
+% Main title of the paper
+\title [mode = title]{Multimodal AI for Functional Outcome Prediction after Endovascular Thrombectomy for Large Vessel Occlusion Stroke: Pitfalls and Potential Solutions}  
+
+% Title footnote mark
+% eg: \tnotemark[1]
+% \tnotemark[1] 
+
+% Title footnote 1.
+% eg: \tnotetext[1]{Title footnote text}
+% \tnotetext[1]{} 
+
+% First author
+%
+% Options: Use if required
+% eg: \author[1,3]{Author Name}[type=editor,
+%       style=chinese,
+%       auid=000,
+%       bioid=1,
+%       prefix=Sir,
+%       orcid=0000-0000-0000-0000,
+%       facebook=<facebook id>,
+%       twitter=<twitter id>,
+%       linkedin=<linkedin id>,
+%       gplus=<gplus id>]
+
+
+
+%mycorrespondingauthor,
+\author[ese,hbi]{Zeyad Abouyoussef}
+\cortext[mycorrespondingauthor]{Corresponding author}
+\ead{zeyad.abouyoussef@ucalgary.ca}
+\credit{Conceptualization, Formal analysis, Investigation, Methodology, Visualization, Writing – original draft, Writing – review and editing}
+\author[hbi,neuro]{Johanna Ospel}
+\credit{Conceptualization, Data curation, Writing – review and editing, Validation}
+\author[bme,hbi]{Mariana Bento}
+\credit{Writing – review and editing, Validation}
+\author[snubh]{Beom Joon Kim}
+\credit{Writing – review and editing}
+\author[usz,uzh]{Lisa Herzog}
+\credit{Writing – review and editing, Validation}
+\author[usz]{Hakim Baazaoui}
+\credit{Writing – review and editing, Validation}
+\author[usz,uzh]{Susanne Wegener}
+\credit{Writing – review and editing, Validation}
+\author[yale]{Kevin N Sheth$^{\dagger}$}
+\credit{Conceptualization, Writing – review and editing}
+\author[ese,hbi]{Roberto Souza$^{\dagger}$}
+\credit{Conceptualization, Funding acquisition, Methodology, Project administration, Resources, Supervision, Validation, Writing – review and editing}
+
+\author{ESCAPE-NA1 investigators}
+
+\address[ese]{Electrical and Software Engineering, University of Calgary, Calgary, Alberta, Canada}
+\address[hbi]{Hotchkiss Brain Institute, University of Calgary, Calgary, Alberta, Canada}
+\address[neuro]{Department of Diagnostic Imaging and Clinical Neurosciences, University of Calgary, Calgary, Alberta, Canada}
+\address[bme]{Biomedical Engineering, University of Calgary, Calgary, Alberta, Canada}
+\address[snubh]{Department of Neurology, Seoul National University Bundang Hospital, Seongnam-si, Gyeonggi-do, Republic of Korea}
+\address[usz]{Department of Neurology, University Hospital Zurich, Zurich, Switzerland}
+\address[uzh]{Faculty of Medicine, University of Zurich, Zurich, Switzerland}
+\address[yale]{Yale University School of Medicine, New Haven, Connecticut, USA}
+\address{$^{\dagger}$Co-senior authors}%\fntext[myfootnote]{Since 1880.}
+
+%% or include affiliations in footnotes:
+
+
+
+
+% \author[1]{}%[<options>]
+
+% % Corresponding author indication
+% \cormark[1]
+
+% % Footnote of the first author
+% \fnmark[1]
+
+% % Email id of the first author
+% \ead{}
+
+% % URL of the first author
+% \ead[url]{}
+
+% Credit authorship
+% eg: \credit{Conceptualization of this study, Methodology, Software}
+
+% % Address/affiliation
+% \affiliation[1]{organization={},
+%             addressline={}, 
+%             city={},
+% %          citysep={}, % Uncomment if no comma needed between city and postcode
+%             postcode={}, 
+%             state={},
+%             country={}}
+
+% \author[2]{}%[]
+
+% % Footnote of the second author
+% \fnmark[2]
+
+% % Email id of the second author
+% \ead{}
+
+% % URL of the second author
+% \ead[url]{}
+
+% % Credit authorship
+% \credit{}
+
+% % Address/affiliation
+% \affiliation[2]{organization={},
+%             addressline={}, 
+%             city={},
+% %          citysep={}, % Uncomment if no comma needed between city and postcode
+%             postcode={}, 
+%             state={},
+%             country={}}
+
+% % Corresponding author text
+% \cortext[1]{Corresponding author}
+
+% % Footnote text
+% \fntext[1]{}
+
+% For a title note without a number/mark
+%\nonumnote{}
+
+% Here goes the abstract
+  % Endovascular thrombectomy (EVT) is considered the most effective treatment for acute ischemic stroke due to large vessel occlusion. Based on a combination of non-imaging (e.g., age, sex, and stroke severity) and imaging (e.g., location of the blood clot) factors extracted from Computed Tomography (CT) and CT Angiography (CTA) scans, patients are selected for EVT and their functional outcomes are evaluated at 3 months. Despite being a highly effective treatment, not all patients undergoing EVT benefit from it, with multiple studies reporting poor functional outcomes for almost half of the patients. This unnecessarily subjects patients to a resource-intensive procedure that carries substantial risks, prevents clinicians from seeking alternative treatments that could have led to better outcomes, and increases clinicians' workload. Therefore, predicting the functional outcome before treatment can help select the subset of patients that will benefit from EVT.
+
+  % Multiple studies have trained Artificial Intelligence (AI) models using CT images and clinical data to predict the functional outcome. While these studies report that training with CT images and clinical data outperforms training with just the clinical data, the models were not externally validated. More importantly, these studies solely rely on performance metrics without validating whether the models truly learned relevant stroke features from the images. 
+
+  % In this study, we highlight the pitfalls of mainly relying on metrics and show that the current methodology for training AI models may not help the models learn from the CT images. Additionally, we explore how training with more samples and pretraining on simpler stroke-related tasks than the functional outcome affect performance and the learned image features.
+
+  % We show that, despite having slightly better performance when training with CT and clinical data, AI models do not attend to stroke features visible on CT and mainly rely on the clinical data to predict the functional outcome. We highlight the performance benefits of training with more data and show that pretraining the model to predict the affected brain hemisphere improves performance for functional outcome prediction despite not improving the learned features.
+  \begin{abstract}
+Endovascular thrombectomy (EVT) is the most effective treatment for large vessel occlusion stroke, yet almost half of treated patients do not regain functional independence. Pretreatment outcome prediction is therefore of interest for prognostication and trial design. Deep learning models combining baseline computed tomography (CT) with clinical variables have been proposed, but recent studies report small, non-significant gains from imaging, external validation is rare, and what the models learn from the images remains unclear. Using 1,043 EVT-treated patients from 48 centers in the ESCAPE-NA1 trial, we trained models on non-contrast CT, CT angiography, and clinical data, tested them at held-out centers, and inspected SHAP attribution maps. We examined removing imaging-derived variables such as ASPECTS, increasing training set size, and pretraining on affected-hemisphere prediction. Multimodal models performed comparably to clinical-only logistic regression (AUROC 0.71--0.74 vs.\ 0.72; 645 patients, 30 centers), with overlapping confidence intervals. Attributions did not localize to the acute lesion but concentrated at cerebrospinal fluid--parenchyma interfaces, a pattern consistent with brain atrophy. Removing imaging-derived variables left performance unchanged, and performance plateaued at approximately 650 training samples. Pretraining raised AUROC from 0.69 to 0.74, matching but not exceeding logistic regression, without lesion-focused attributions. In this trial population, selected on favorable baseline imaging, CT appears to add little outcome information beyond clinical variables, possibly reflecting premorbid brain health rather than the acute lesion. Because all patients were treated, such models estimate prognosis under EVT and cannot identify who benefits from it. We discuss these pitfalls and propose safeguards for future work.
+\end{abstract}
+
+% Use if graphical abstract is present
+%\begin{graphicalabstract}
+%\includegraphics{}
+%\end{graphicalabstract}
+
+% Research highlights
+\begin{highlights}
+\item AI models mainly rely on clinical variables instead of images to predict ischemic stroke functional outcome
+\item Explainable AI methods are crucial for understanding model behaviour
+\item Removing imaging-derived variables helps models learn useful information from CT images
+\end{highlights}
+
+
+% Keywords
+% Each keyword is seperated by \sep
+\begin{keywords}
+ Acute Ischemic Stroke\sep Functional Outcome \sep Explainable AI \sep Multimodal Learning
+\end{keywords}
+
+\maketitle
+
+% Main text
+ \section{Introduction}
+  Acute stroke is a major cause of disability and death worldwide \citep{Martin2024}. Ischemic stroke, which accounts for approximately two thirds of incident strokes globally \citep{GBD2021Stroke}, develops when a vessel occlusion reduces blood flow into the brain, leading to oxygen deprivation, permanent tissue death, and poor long-term prognosis \citep{Martin2024}. Endovascular thrombectomy (EVT) is considered the most effective treatment for ischemic stroke due to large vessel occlusion, with multiple trials showing that EVT patients are more likely to achieve a good functional outcome \citep{mrcleantrial, Goyal2015, Jovin2015, Goyal2016}. The functional outcome is typically measured using the 90-day modified Rankin Scale (mRS), a 7-point scale describing a patient's degree of disability from 0 (no symptoms) to 6 (death) 90 days after treatment \citep{Saver2021}. In practice, patients with an mRS $\leq 2$ are considered to have achieved functional independence \citep{mrcleantrial, Goyal2015, Jovin2015}.
+
+  Although EVT is a highly effective treatment, outcomes after the procedure vary widely: only 40--60\% of EVT patients achieve functional independence \citep{Goyal2016, mrclean_finalresults}. Part of this variation arises after treatment, from the extent of reperfusion and the volume of the final infarct \citep{Ospel2024}. Part of it reflects the state of the brain before the stroke: markers of brain frailty visible on baseline CT, such as atrophy and white matter disease, are associated with worse outcome independently of established prognostic factors \citep{Appleton2020, Benali2023}. Treatment selection currently rests on non-imaging (i.e., age, stroke onset time, and neurological deficit) and imaging (i.e., degree of ischemic damage and occlusion location) variables, which capture only part of this variation. Accurate pretreatment prediction of outcome after EVT is therefore of value for prognostication and trial design. Prognosis, however, differs from treatment benefit. Patients with large ischemic cores have a poor prognosis, yet randomized trials have shown that they still benefit from EVT \citep{Yoshimura2022, Sarraj2023, Huo2023}. Identifying who benefits requires outcomes under both treatment options, as available in randomized trials \citep{Herzog2026ITE}. In this work, we address prognosis after EVT.
+
+  Artificial intelligence (AI) has emerged as a promising approach for predicting patient outcome from baseline Computed Tomography (CT) images. The motivation lies in training AI models on the raw CT images instead of relying solely on radiologist-derived imaging variables such as the Alberta Stroke Program Early CT Score (ASPECTS) \citep{Barber2000}. Such variables do not fully describe stroke anatomy (e.g., morphology of ischemic tissue) and, because they derive from visual assessment, are subject to substantial inter-rater variability \citep{Farzin2016}. Furthermore, raw images allow the model to take into account other brain features (e.g., brain parenchymal atrophy) that are not necessarily related to the stroke but still influence the functional outcome \citep{Benali2023}.
+
+  Current literature focuses on training multimodal AI models with baseline clinical variables and raw CT images to predict the 90-day mRS. Throughout this work, we distinguish two groups of clinical variables: non-imaging variables (e.g., age, sex, National Institutes of Health Stroke Scale (NIHSS), time from onset to treatment, and medical history) and radiologist-derived imaging variables read from the baseline scans (i.e., ASPECTS and affected ASPECTS regions, occlusion location, collateral score, and affected hemisphere). As shown in Table \ref{studies_review}, reported gains from adding the images are generally small and inconsistent. \cite{Bacchi2020} and \cite{Samak2023} report a substantial improvement when jointly training with the images and the clinical variables over training with just the clinical variables. However, their test sets were small, \cite{Samak2023} evaluated a single training, validation, and test split, and neither validated the models externally. Conversely, \cite{Ramos2022} and \cite{TENIJENHUIS2026100260} show that combining images with the clinical variables does not improve performance. While both of these studies used the relatively large MR CLEAN Registry dataset \citep{mrclean_finalresults}, data collection was restricted to centers in the Netherlands, and the models were not externally validated. Similarly, using cross-validation, \cite{Herzog2026ITE} found only a marginal gain from adding CT angiography and none from adding non-contrast CT, and across these studies, clinical predictors such as pre-stroke function, stroke severity, and age remained the main drivers of prediction \citep{Herzog2023, Herzog2027MICCAI, pmlr-v315-abouyoussef26a}.
+
+\begin{table}
+    \caption{Summary of different studies predicting the functional outcome using multimodal deep learning. For each study, we report the model architecture, the imaging modality used for training, the number of clinical variables used for training, the sizes of the training and testing sets, the model's performance, and the improvement over training with only the clinical data. AUROC, Area Under the Receiver Operating Characteristic; CNN, Convolutional Neural Network; NCCT, Non-Contrast Computed Tomography; CTA, Computed Tomography Angiography; CTP, Computed Tomography Perfusion. \label{studies_review}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{threeparttable}
+  \begin{tabular}{llllllll}
+    \toprule
+  
+    Study & Model Architecture & Imaging Modality & Clinical Variables & Training Set & Testing Set & AUROC & Improvement (\%) \\
+    \midrule
+        
+        \cite{Samak2020} & CNN & NCCT & 90 & 400 & 100 & 0.75 & +5 \\
+        \cite{Bacchi2020} & CNN & NCCT & 11 & 173 & 31 & 0.75 & +14 \\
+        \cite{Ramos2022}\tnote{*} & ResNet & CTA & 58 & 1920 & 600 & 0.77 & -4 \\
+        \cite{Samak2023} & Transformer & NCCT & 90 & 350 & 75 & 0.85 & +12 \\
+        \cite{Amador2025}\tnote{*} & Transformer & CTP & 9 & 56 & 7 & 0.75 & +2 \\
+        \cite{Diprose266} & DenseNet & NCCT, CTA & 26 & 680 & 197 & 0.81 & -1 \\
+        \cite{LiuMin_Lesioncentered_MICCAI2025}\tnote{*} & Transformer & NCCT & 62 & 96 & 12 & 0.80 & +3 \\
+        \cite{TENIJENHUIS2026100260} & Transformer & NCCT, CTA & 18 & 2050 & 292 & 0.83 & -1 \\
+
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}
+   \item[*] The reported performance is based on cross-validation data, not a testing set. 
+  \end{tablenotes}
+  \end{threeparttable}
+  }}
+\end{table}
+
+  The modest and varying gains raise the question of what these multimodal models actually learn from the CT images. Ideally, image attributions should fall on regions with a plausible relation to outcome, such as ischemic tissue or markers of premorbid brain health (e.g., atrophy), rather than on regions without such a relation (e.g., image boundaries). In a previous study \citep{pmlr-v315-abouyoussef26a}, we showed that training with the CT images does not yield performance improvement when externally validated on a large multi-center test set, and that the attributions of the multimodal models concentrated at the edges of the brain rather than on ischemic tissue. \cite{Herzog2027MICCAI} observed attributions to frontal regions that disappeared once age was included as a tabular predictor, suggesting that the imaging branch may learn proxies of age rather than features of the acute lesion. These results raise concerns about the reliability of these models and underline the importance of looking beyond numerical performance metrics.
+
+  In this work, we examine these pitfalls in the ESCAPE-NA1 trial and explore three strategies to encourage the models to learn from the CT images. First, we remove the radiologist-derived imaging variables. Multimodal networks tend to rely on the modality that is fastest to learn from while under-using the others \citep{Wang2020, Wu2022}, a form of shortcut learning \citep{Geirhos2020}, so summary variables such as ASPECTS may lead the models to ignore the images. Removing these variables left performance unchanged and, in the inspected examples, shifted the attributions toward regions consistent with brain atrophy rather than the acute lesion.
+
+  Then, we explore whether the models benefit from training with more data. We gradually increase the number of training samples and show that performance plateaued at $\sim650$ samples, beyond which additional data yielded no further gains.
+
+  Finally, we pretrain the models on a simpler, image-determined task, predicting the affected brain hemisphere, before fine-tuning them to predict the functional outcome. Pretraining raised performance to the level of clinical-only logistic regression, but did not lead the models to attend to the acute lesion.
+
+ %\section{Introduction}
+%   Acute stroke is a major cause of disability and death worldwide \citep{Martin2024}. Ischemic stroke\textemdash comprising $87\%$ of all cases\textemdash develops when a vessel occlusion reduces blood flow into the brain, leading to oxygen deprivation, permanent tissue death, and poor long-term prognosis \citep{Martin2024}. Endovascular thrombectomy (EVT) is considered the most effective treatment for large-vessel occlusion ischemic stroke patients, with multiple studies showing that EVT patients are more likely to achieve a good functional outcome \citep{mrcleantrial, Goyal2015, Jovin2015, Goyal2016}. The functional outcome is typically measured using the 90-day modified Rankin Scale (mRS), a 7-point scale describing a patient’s degree of disability from 0 (no symptoms) to 6 (death) 90 days after treatment \citep{Saver2021}. In practice, patients with an mRS $\leq 2$ are considered to have achieved functional independence \citep{mrcleantrial, Goyal2015, Jovin2015}.
+  
+%   Although EVT is a highly effective treatment, only a subset of patients benefit from the procedure. Multiple stroke trials have shown that only 40-60\% of EVT patients achieve functional independence \citep{Goyal2016, mrclean_finalresults}. This indicates that the current EVT selection criteria, which rely on certain non-imaging (i.e., age, stroke onset time, and neurologic deficit) and imaging (i.e., degree of ischemic damage, and occlusion location) variables, are suboptimal. Therefore, accurately predicting patient outcome under different treatment options using pre-treatment data is critical to selecting the subset of patients who are most likely to benefit from the procedure.
+
+%   Artificial intelligence (AI) has emerged as a promising approach for predicting patient outcome from baseline Computed Tomography (CT) images. The motivation lies in training AI models on the raw CT images instead of just relying on extracted imaging features like the Alberta Stroke Program Early CT Score (ASPECTS) \citep{Barber2000} that do not fully describe stroke anatomy (e.g., morphology of ischemic tissue). Furthermore, it allows the model to take into account other brain features (e.g., brain parenchymal atrophy) that are not necessarily related to the stroke but still influence the functional outcome.
+
+%   Current literature focuses on training multimodal AI models with baseline clinical variables (i.e., non-imaging and imaging) and raw CT images to predict the 90-day mRS. As shown in Table \ref{studies_review}, there are conflicting reports on whether there is an added value in training with the images. \cite{Bacchi2020} and \cite{Samak2023} report a substantial improvement when jointly training with the images and the clinical variables over training with just the clinical variables. However, their test sets were small, and the models were not externally validated. Conversely, \cite{Ramos2022} and \cite{TENIJENHUIS2026100260} show that combining images with the clinical variables does not improve performance. While both of these studies used the relatively large MR CLEAN Registry dataset \citep{mrclean_finalresults}, data collection was restricted to centers in the Netherlands, and the models were not externally validated.
+
+% \begin{table}
+%     \caption{Summary of different studies predicting the functional outcome using multimodal deep learning. For each study, we report the model architecture, the imaging modality used for training, the number of clinical variables used for training, the sizes of the training and testing sets, the model's performance, and the improvement over training with only the clinical data. AUROC, Area Under the Receiver Operating Characteristic; CNN, Convolutional Neural Network; NCCT, Non-Contrast Computed Tomography; CTA, Computed Tomography Angiography; CTP, Computed Tomography Perfusion. \label{studies_review}}
+%   {
+%   \resizebox{\textwidth}{!}{
+%   \begin{threeparttable}
+%   \begin{tabular}{llllllll}
+%     \toprule
+  
+%     Study & Model Architecture & Imaging Modality & Clinical Variables & Training Set & Testing Set & AUROC & Improvement (\%) \\
+%     \midrule
+        
+%         \cite{Samak2020} & CNN & NCCT & 90 & 400 & 100 & 0.75 & +5 \\
+%         \cite{Bacchi2020} & CNN & NCCT & 11 & 173 & 31 & 0.75 & +14 \\
+%         \cite{Ramos2022}\tnote{*} & ResNet & CTA & 58 & 1920 & 600 & 0.77 & -4 \\
+%         \cite{Samak2023} & Transformer & NCCT & 90 & 350 & 75 & 0.85 & +12 \\
+%         \cite{Amador2025}\tnote{*} & Transformer & CTP & 9 & 56 & 7 & 0.75 & +2 \\
+%         \cite{Diprose266} & DenseNet & NCCT, CTA & 26 & 680 & 197 & 0.81 & -1 \\
+%         \cite{LiuMin_Lesioncentered_MICCAI2025}\tnote{*} & Transformer & NCCT & 62 & 96 & 12 & 0.80 & +3 \\
+%         \cite{TENIJENHUIS2026100260} & Transformer & NCCT, CTA & 18 & 2050 & 292 & 0.83 & -1 \\
+
+%     \bottomrule
+%   \end{tabular}
+%   \begin{tablenotes}
+%    \item[*] The reported performance is based on cross-validation data, not a testing set. 
+%   \end{tablenotes}
+%   \end{threeparttable}
+%   }}
+% \end{table}
+
+
+% The varying performance across different studies raises the interesting question of whether these multimodal models are actually learning relevant information from the CT images. Ideally, models showing performance improvement should focus on relevant regions (e.g., ischemia) instead of irrelevant ones (e.g., edges). In a previous study \citep{pmlr-v315-abouyoussef26a}, we showed that training with the CT images does not yield performance improvement when externally validated on a large multi-center test set. More importantly, the multimodal models failed to learn any relevant stroke features, mainly focusing on the edges of the brain instead of relevant regions (e.g., ischemic regions). These results raise concerns about the reliability of these models and the importance of looking beyond numerical performance metrics. 
+
+% In this work, we explore different approaches to address the issue of the models not learning meaningful features from CT images and highlight the importance of looking beyond performance metrics. First, we explore whether removing the imaging-derived clinical variables (e.g., ASPECTS) encourages the models to learn better features from the CT images. So far, all studies include the imaging-derived clinical features when training the multimodal models. However, one might argue that training with these features can cause the models to ignore the CT images and rely on those features instead. We show that removing these features improves the models' ability to attend to relevant brain regions.
+
+% Then, we explore whether the models benefit from training with more data. We gradually increase the number of training samples and show that performance slightly improves with more training data, plateauing at $\sim650$ samples, beyond which additional data yielded no further gains.
+
+% Finally, we explore how pretraining the models with an easier task than functional outcome prediction affects performance. We show that when the target variable (i.e., affected brain hemisphere) does not strongly correlate with the clinical data, the model starts attending to the images and focuses on relevant stroke features.
+
+  
+  \section{Methods}
+  
+  \subsection{Dataset} 
+We used the ESCAPE-NA1 trial dataset consisting of $1,105$ patients spanning $48$ acute care centers and $8$ countries to train and evaluate our models \citep{Hill2020}. It contains baseline non-contrast computed tomography (NCCT), CT angiography (CTA), and clinical variables for acute ischemic stroke patients with large vessel occlusions. All patients underwent EVT, and the clinical outcome was assessed using the 90-day mRS. The dataset contained $1,043$ samples with full baseline scans and clinical data. We dichotomized the 90-day mRS such that functional independence was defined as mRS $\leq 2$. Table \ref{datasetsummary} shows a summary of the variables in the dataset.
+
+
+
+\subsection{Preprocessing and Model Training}
+
+\subsubsection{Clinical Data}
+
+The baseline clinical data consisted of imaging-derived features (i.e., location of vessel occlusion, collateral score, affected brain hemisphere, ASPECTS, affected ASPECTS regions) and patient metadata (i.e., age, sex, baseline mRS, National Institutes of Health Stroke Scale (NIHSS), time between stroke onset and treatment, and medical history). The location of vessel occlusion variable was one-hot encoded as it had $8$ different values (i.e., distal M1/MCA occlusion, proximal M1/MCA occlusion, mid M1/MCA occlusion, M2/MCA occlusion, T-Type ICA occlusion, L-Type ICA occlusion, ACA occlusion, PCA occlusion). Each ASPECTS region variable was treated as a separate variable (i.e., caudate nucleus, lentiform nucleus, insular cortex, internal capsule, M1, M2, M3, M4, M5, M6). Similarly, each condition in a patient's medical history was treated as a separate variable (i.e., smoking, diabetes, hypertension, atrial fibrillation, peripheral vascular disease, chronic renal failure, ischemic heart disease, congestive heart failure, high cholesterol, past stroke, recent stroke, major surgery). In total, we trained a logistic regression model with $l2$ regularization on $21$ imaging-derived features and $17$ non-imaging features.
+
+\begin{table}
+\caption{Summary of the dataset variables with respect to the 90-day mRS. Continuous variables are represented by the median and interquartile range, while categorical variables are represented by percentages. mRS, modified Rankin Scale; ASPECTS, Alberta Stroke Program Early Computed Tomography Score; NIHSS, National Institutes of Health Stroke Scale; MCA, Middle Cerebral Artery; ICA, Internal Carotid Artery; PCA, Posterior Cerebral Artery; ACA, Anterior Cerebral Artery. \label{datasetsummary}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{llll}
+    \toprule
+  
+   Variable & \makecell[l] {All samples \\ ($n=1043$)} & \makecell[l] {mRS $\leq 2$ \\($n=636$)} & \makecell[l] {mRS $\geq 3$ \\ ($n=407$)} \\
+    \midrule
+        
+        Age & 70.90 (60.80-79.75) & 66.65 (58.20-75.80) & 76.70 (67.60-83.65) \\
+        Sex, Male & 50.53\% & 52.99\% &46.68\%\\
+        Time between stroke onset and treatment (min)  & 201.00 (134.50-327.00)&	185.00 (127.00-287.75)	&228.00 (148.50-365.50)\\
+        % \makecell[l] {Time between stroke \\ onset and treatment}   & 201 (134.5-327)&	185 (127-287.75)	&228 (148.5-365.5)\\
+        NIHSS	&17 (12-21)	&16 (11-20)	&18 (14-22)\\
+        Affected Brain Hemisphere, Left& 47.75\% &45.60\%	&51.10\%\\
+        ASPECTS &	8 (7-9)	&8 (7-9)&8 (7-9)\\
+        Collateral Score, Poor & 4.41\%	& 2.52\% & 7.37\%\\
+        Collateral Score, Moderate & 78.52\% & 79.87\% & 76.41\%\\
+        Collateral Score, Good & 17.07\% & 17.61\% & 16.21\%\\
+        Occlusion Site, MCA	&76.03\%	&80.35\%	&69.29\%\\
+        Occlusion Site, ICA	&23.10\%	&19.03\%	&29.49\%\\
+        Occlusion Site, PCA	&0.28\%	&0.15\%	&0.49\%\\
+        Occlusion Site, ACA	&0.38\%	&0.31\%	&0.49\%\\
+        History of Hypertension	&69.80\%	&65.25\%	&76.90\%\\
+        History of Smoking	&49.38\%	&52.52\%	&44.47\%\\
+        History of Diabetes	&19.85\%	&14.78\%&	27.76\%	\\
+        History of Atrial Fibrillation	&35.00\%	&29.56\%	&43.49\%\\
+        History of Peripheral Vascular Disease	&5.47\%&	4.40\%	&7.13\%\\
+        History of High Cholesterol	&46.69\%	&43.40\%	&51.84\%\\
+        History of Chronic Renal Failure &	5.66\%	&4.25\% &	7.86\% \\
+        History of Chronic Heart Failure	&12.27\%	&11.48\%&13.51\%\\
+        History of Recent Major Surgery	&3.64\%&	3.77\%	&3.44\%\\
+        History of Past Stroke&	13.61\%&	12.58\%&	15.23\%\\
+        History of Recent Stroke	&4.60\%&	4.87\%	&4.18\%\\
+        History of Ischemic Heart Disease&	22.88\%&	20.37\%	&26.81\%\\
+    \bottomrule
+  \end{tabular}
+  }
+  }
+\end{table}
+
+\subsubsection{CT Data}
+
+We used TotalSegmentator \citep{totalseg, nnunet}, a widely used and established software, to automatically skull-strip the NCCT and CTA scans. Then, we performed foreground cropping to remove background regions. The NCCT scans were adjusted to a window level of $40$ Hounsfield Units (HU) and a window width of $80$ HU to highlight ischemic tissue, while the CTA scans were adjusted to a window level of $250$ HU and a window width of $400$ HU to highlight blood vessels. To account for variation in the training set, we calculated the global median voxel spacing, median image shape, as well as voxel intensity statistics (mean and standard deviation) for each modality. 
+
+For the first set of experiments, we used $398$ samples from $18$ care centers for training and $645$ samples from $30$ external centers for testing. During training, we used $80$ samples for validation and hyperparameter tuning. Similar to \citep{pmlr-v315-abouyoussef26a}, we chose a 3D ResNeXt \citep{ResNeXt} model with Squeeze-and-Excitation (SE) \citep{se} modules as the backbone for extracting features from the images; we call this model SEResNeXt. Finally, we train different model architectures, namely TranSOP by \cite{Samak2023} and Med3D by \cite{Med3D}, and observe how they perform when the imaging-derived features are removed; see Appendix for implementation details.
+
+To explore the effect of training with more data, we generated new training sets of different sizes. First, we selected $10$ centers containing a total of $145$ samples to externally test the models. Then, we created $3$ training sets termed $D_s$, $D_m$, and $D_l$ of increasing sizes from the remaining samples. The smallest dataset $D_s$ contained $398$ training samples and is the same one used in the first set of experiments. Then, we added another $250$ and $500$ samples to $D_s$ to create the medium $D_m$ and large $D_l$ datasets, respectively. For hyperparameter tuning, we use a validation set of $80$ samples. The datasets' global statistics used for preprocessing are shown in Table \ref{dataset_stats}.
+
+In the pretraining experiments, we pretrain on the $D_l$ dataset to predict the affected brain hemisphere (i.e., left or right) from \textbf{NCCT + CTA + Clinical}, where \textbf{Clinical} only consists of patient metadata. Then, we fine-tune to predict the functional outcome. For the pretraining task, the model was trained until convergence. When fine-tuning, we experimented with different fine-tuning configurations, such as training only the last dense layers and tuning all layers. Training only the last dense layers performed the best on the validation set.
+
+For the data size and pretraining experiments, we train a smaller model with a total of $604${\small,}$995$ parameters on the \textbf{NCCT + CTA + Clinical} combination. The imaging modalities are fed into separate backbones consisting of 3 blocks and a normalization layer. The output feature vectors from each backbone are summed and fed to an output layer that predicts the functional outcome. Unlike the first set of experiments, we chose feature summation instead of concatenation to reduce the number of model parameters and train faster. Furthermore, \cite{Samak2023} showed that concatenation and summation performed similarly across different models, so any performance improvements should not be confounded by the way we combine the features.
+
+
+
+\begin{table}
+    \caption{Training set statistics used for preprocessing at different sizes. For each dataset, we report the number of centers and samples used in training, the median spacing and shape for resampling and resizing each modality, and the mean ($\mu$) and standard deviation ($\sigma$) for normalizing voxel intensity for each modality. $D_s$, small dataset; $D_m$, medium dataset; $D_l$, large dataset.\label{dataset_stats}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{lllllll}
+    \toprule
+  
+    \makecell[l] {Dataset} & \makecell[l] {Centers} & \makecell[l] {Samples} & Modality & \makecell[l] {Spacing ($mm^3$)} & \makecell[l] {Shape} & \makecell[l] {Intensity ($\mu$, $\sigma$)}\\
+    \midrule
+
+        $D_s$ & 18 & 398 & \makecell[l]{NCCT\\CTA} & \makecell[l] {$0.45 \times 0.45 \times 2.50$ \\ $0.47 \times 0.47 \times 0.63$} & \makecell[l] {$291 \times 356 \times 54$ \\ $278 \times 337 \times 221$} & \makecell[l] {(29.81, 12.06) \\ (50.78, 6.18)} \\
+
+        $D_m$ & 28 & 648 & \makecell[l]{NCCT\\CTA} & \makecell[l] {$0.45 \times 0.45 \times 2.00$ \\ $0.47 \times 0.47 \times 0.62$} & \makecell[l] {$291 \times 355 \times 68$ \\ $279 \times 338 \times 224$} & \makecell[l] {(31.88, 10.04) \\ (53.05, 13.13)} \\
+
+        $D_l$ & 38 & 898 & \makecell[l]{NCCT\\CTA} & \makecell[l] {$0.45 \times 0.45 \times 2.50$  \\ $0.48 \times 0.48 \times 0.62$} & \makecell[l] {$290 \times 356 \times 55$ \\ $272 \times 330 \times 224$} & \makecell[l] {(32.16, 10.46) \\ (53.31, 13.40)} \\
+        
+    \bottomrule
+  \end{tabular}
+  }}
+\end{table}
+
+\subsection{Model Explainability}
+While it is challenging to fully determine how much the models learn from imaging data, we tackle this question by estimating SHapley Additive exPlanation (SHAP) values for NCCT, CTA, and clinical variables of $41$ patients. SHAP values measure the contribution of each variable to the model's prediction \citep{shap}. In our case, each voxel is treated individually and has its own contribution.
+
+Models were developed using PyTorch \citep{PyTorch2024}, MONAI \citep{monai}, and scikit-learn \citep{scikit-learn}, and then trained on A6000, L40, A100, and H100 NVIDIA GPUs, depending on which was available in the University of Calgary high-performance computing clusters at the time of job submission. The SHAP values were estimated using the SHAP package developed by \citep{shap}. The code is publicly available on \href{https://github.com/zeyad-kay/ai_in_stroke_pitfalls_and_soln}{GitHub}.
+
+
+
+
+\section{Results}
+
+\subsection{Effect of Imaging-Derived Features}
+Tables \ref{allresultssummary} and \ref{noradioresultssummary} compare how removing the imaging-derived features affects model performance. When removing the imaging-derived clinical features, we observe minimal changes in point estimates in terms of Area Under the Receiver Operating Characteristic Curve (AUROC) and Area Under the Precision-Recall Curve (AUPRC) across all input combinations while clinical metadata was the main driver of predictive performance.
+
+\begin{table}
+    % seresnext combinations
+    \caption{Test set performance across different models. Best model highlighted in bold. A random model has $0.67$ AUPRC and $0.50$ AUROC. CI, Confidence Interval; AUROC, Area Under the Receiver Operating Characteristic Curve; AUPRC, Area Under the Precision-Recall Curve; LR, Logistic Regression; PPV, Positive Predictive Value; NPV, Negative Predictive Value. \label{allresultssummary}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{lllllllll}
+    \toprule
+  
+    \makecell[l] {Models} & \makecell[l] {AUROC \\ (95\% CI)} & \makecell[l] {AUPRC \\ (95\% CI)} & \makecell[l] {F1 \\ (95\% CI)} & \makecell[l] {Accuracy \\ (95\% CI)} & \makecell[l] {PPV \\ (95\% CI)} & \makecell[l] {NPV \\ (95\% CI)} & \makecell[l] {Sensitivity \\ (95\% CI)} & \makecell[l] {Specificity \\ (95\% CI)} \\
+    \midrule
+        
+        \multicolumn{5}{l}{\textbf{Clinical}}\\
+        
+        LR & 0.72 (0.67-0.76) & 0.83 (0.79-0.87) & \textbf{0.75 (0.72-0.78)} & \textbf{0.69 (0.64-0.72)} & 0.80 (0.76-0.84) & \textbf{0.52 (0.45-0.58)} & \textbf{0.71 (0.67-0.75)} & 0.64 (0.57-0.70) \\
+        
+        % RF & 0.71 (0.66-0.75) & 0.83 (0.78-0.86) & 0.73 (0.69-0.76) & 0.65 (0.62-0.69) & 0.78 (0.73-0.82) & 0.48 (0.41-0.54) & 0.68 (0.63-0.72) & 0.60 (0.53-0.66) \\
+        
+        % NN & 0.68 (0.63-0.72) & 0.79 (0.75-0.83) & 0.73 (0.70-0.77) & 0.66 (0.62-0.69) & 0.76 (0.72-0.80) & 0.48 (0.41-0.54) & \textbf{0.71 (0.67-0.75)} & 0.54 (0.48-0.61) \\
+
+        % \multicolumn{5}{l}{\textbf{Imaging}}\\
+        
+        % NCCT & 0.59 (0.54-0.64) & 0.73 (0.68-0.78) & 0.56 (0.52-0.60) & 0.53 (0.49-0.57) & 0.75 (0.70-0.80) & 0.38 (0.33-0.43) & 0.45 (0.40-0.49) & \textbf{0.70 (0.63-0.76)}\\
+        
+        % CTA & 0.51 (0.46-0.55) & 0.68 (0.63-0.73) & 0.61 (0.57-0.65) & 0.52 (0.48-0.56) & 0.68 (0.63-0.72) & 0.33 (0.28-0.38) & 0.56 (0.51-0.61) & 0.45 (0.38-0.52)\\
+        
+        % NCCT+CTA & 0.55 (0.50-0.59) & 0.70 (0.66-0.75) & 0.70 (0.66-0.73) & 0.59 (0.56-0.63) & 0.70 (0.65-0.74) & 0.38 (0.31-0.44) & 0.70 (0.66-0.74) & 0.38 (0.31-0.45)\\
+        
+        \multicolumn{5}{l}{\textbf{CT+Clinical}}\\
+        
+        NCCT+Clinical & \textbf{0.74 (0.70-0.78)} & \textbf{0.85 (0.81-0.88)} & 0.74 (0.71-0.77) & 0.67 (0.64-0.71) & 0.79 (0.75-0.83) & 0.50 (0.44-0.56) & 0.70 (0.66-0.74) & 0.62 (0.55-0.68)\\
+        
+        CTA+Clinical &\textbf{0.74 (0.70-0.78)} & \textbf{0.85 (0.81-0.88)} & 0.71 (0.67-0.74) & 0.65 (0.61-0.69) & \textbf{0.81 (0.76-0.84)} & 0.48 (0.42-0.53) & 0.63 (0.58-0.67) & \textbf{0.69 (0.62-0.75)} \\
+
+        NCCT+CTA+Clinical & 0.71 (0.66-0.75) & 0.83 (0.79-0.87) & 0.72 (0.69-0.76) & 0.66 (0.62-0.70) & 0.80 (0.76-0.84) & 0.49 (0.43-0.54) & 0.66 (0.61-0.70) & 0.67 (0.61-0.73) \\
+    
+    \bottomrule
+  \end{tabular}
+  }}
+\end{table}
+
+\begin{table}
+    % seresnext combinations
+    \caption{Test set performance across different models trained \textbf{without any imaging-derived clinical features}. Best model highlighted in bold. A random model has $0.67$ AUPRC and $0.50$ AUROC. CI, Confidence Interval; AUROC, Area Under the Receiver Operating Characteristic Curve; AUPRC, Area Under the Precision-Recall Curve; LR, Logistic Regression; PPV, Positive Predictive Value; NPV, Negative Predictive Value. \label{noradioresultssummary}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{lllllllll}
+    \toprule
+  
+    \makecell[l] {Models} & \makecell[l] {AUROC \\ (95\% CI)} & \makecell[l] {AUPRC \\ (95\% CI)} & \makecell[l] {F1 \\ (95\% CI)} & \makecell[l] {Accuracy \\ (95\% CI)} & \makecell[l] {PPV \\ (95\% CI)} & \makecell[l] {NPV \\ (95\% CI)} & \makecell[l] {Sensitivity \\ (95\% CI)} & \makecell[l] {Specificity \\ (95\% CI)} \\
+    \midrule
+        
+        \multicolumn{5}{l}{\textbf{Clinical}}\\
+        
+        LR  & 0.71 (0.67-0.76) & 0.83 (0.80-0.87) & 0.73 (0.69-0.76) & 0.67 (0.63-0.70) & 0.80 (0.76-0.84) & 0.49 (0.43-0.55) & 0.67 (0.62-0.72) & 0.65 (0.59-0.71)  \\
+        
+        % RF & 0.71 (0.67-0.75) & 0.83 (0.79-0.86) & \textbf{0.75 (0.71-0.78)} & 0.67 (0.64-0.71) & 0.78 (0.74-0.82) & 0.50 (0.44-0.56) & \textbf{0.72 (0.67-0.76)} & 0.58 (0.52-0.65) \\
+        
+        % NN & 0.68 (0.64-0.72) & 0.81 (0.77-0.85) & 0.71 (0.67-0.74) & 0.64 (0.60-0.67) & 0.77 (0.72-0.81) & 0.46 (0.39-0.51) & 0.66 (0.61-0.70) & 0.59 (0.52-0.65) \\
+        
+        \multicolumn{5}{l}{\textbf{CT+Clinical}}\\
+        
+        NCCT+Clinical & \textbf{0.74 (0.69-0.78)} & \textbf{0.85 (0.82-0.88)} & 0.70 (0.66-0.73) & 0.64 (0.60-0.68) & 0.81 (0.77-0.85) & 0.47 (0.42-0.53) & 0.61 (0.57-0.66) & \textbf{0.70 (0.64-0.77)}\\
+
+        CTA+Clinical & 0.73 (0.69-0.78) & \textbf{0.85 (0.81-0.88)} & \textbf{0.74 (0.71-0.78)} & \textbf{0.68 (0.64-0.72)} & 0.81 (0.77-0.85) & \textbf{0.51 (0.45-0.57)} & \textbf{0.69 (0.65-0.73)} & 0.66 (0.59-0.72)\\
+        
+        NCCT+CTA+Clinical & 0.73 (0.69-0.77) & 0.84 (0.81-0.88) & 0.73 (0.69-0.76) & 0.67 (0.63-0.71) & \textbf{0.82 (0.77-0.86)} & 0.50 (0.44-0.56) & 0.66 (0.61-0.70) &\textbf{ 0.70 (0.63-0.76)} \\
+    \bottomrule
+  \end{tabular}
+  }}
+\end{table}
+
+When looking at the explainability maps, we notice that combining NCCT or CTA with the clinical data did not help the model attend to stroke features as shown in Figures \ref{shap_seresnext_ncct_tabular_shap_13046_32_all_vs_noradio} and \ref{shap_seresnext_cta_tabular_shap_12037_129_all_vs_noradio}. However, training \textbf{NCCT + CTA + Clinical} without the imaging-derived features encouraged the model to attend to brain anatomy on NCCT, see Figure \ref{shap_seresnext_ncct_cta_tabular_51019_29_131_all_vs_noradio}.
+
+
+
+% shap ncct+tabular
+\begin{figure}
+\centering
+\includegraphics[scale=0.5]{shap_seresnext_ncct_tabular_shap_13046_32_all_vs_noradio}
+\caption{SHAP explainability map for a test set patient correctly predicted to have a good outcome when combining NCCT and clinical data. When training with (top) and without (bottom) imaging-derived clinical features, the model does not attend to ischemic tissue in the right hemisphere. The patient is a $60$ year old male with a right side mid M1 occlusion, and an ASPECTS of $6$.}
+\label{shap_seresnext_ncct_tabular_shap_13046_32_all_vs_noradio}
+\end{figure}
+
+% shap cta+tabular
+\begin{figure}
+\centering
+\includegraphics[scale=0.5]{shap_seresnext_cta_tabular_shap_12037_129_all_vs_noradio}
+\caption{SHAP explainability map for a test set patient correctly predicted to have a good outcome when combining CTA and clinical data. When training with (top) and without (bottom) imaging-derived clinical features, the model does not attend to the poor collateral circulation in the right hemisphere. The patient is a $74$ year old female with a right side proximal M1 occlusion, poor collateral circulation, and an ASPECTS of $8$.}
+\label{shap_seresnext_cta_tabular_shap_12037_129_all_vs_noradio}
+\end{figure}
+
+% shap ncct+cta+tabular
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{shap_seresnext_ncct_cta_tabular_51019_29_131_all_vs_noradio}
+\caption{SHAP explainability map for a test set patient correctly predicted to have a bad outcome when combining NCCT, CTA, and clinical data. When training with all the clinical data (top), the model focuses on brain edges and ignores regions with poor collateral circulation. When trained without the imaging-derived clinical features (bottom), the model highlights brain fissures and enlarged ventricles as contributing to a bad outcome. However, it does not highlight regions with poor collateral circulation on CTA. The patient is an $85$ year old female with a left side proximal M1 occlusion, and an ASPECTS of $8$.}
+\label{shap_seresnext_ncct_cta_tabular_51019_29_131_all_vs_noradio}
+\end{figure}
+
+We compare feature importance for the logistic regression models trained with and without the imaging-derived clinical features, respectively. As shown in Figure \ref{shap_lr_tabular_all_vs_noradio}, age, time from stroke onset to treatment, and the National Institutes of Health Stroke Scale (NIHSS) have large contributions even in the presence of imaging-derived features like ASPECTS.
+
+
+% shap lr
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{shap_lr_tabular_all_vs_noradio}
+\caption{SHAP values for the logistic regression model trained with (left) and without (right) imaging-derived features. Positive SHAP values are associated with good outcomes, while negative ones are associated with bad outcomes. Features are ordered based on their importance, with the most important ones being at the top. High feature values are depicted in red while low ones are in blue. For example, older patients (red) are associated with bad outcomes (negative SHAP value). SHAP values for the least important features were summed to fit the figure on the page.}
+\label{shap_lr_tabular_all_vs_noradio}
+\end{figure}
+
+
+Finally, Table \ref{backbonesnoradioresultssummary} shows the performance of different imaging backbones when removing the imaging-derived features. Training with either NCCT or CTA does not change performance, while combining them does not yield an improvement across the $3$ imaging backbones. Interestingly, the Med3D maps in Figure \ref{shap_Med3D_ncct_tabular_noradio_12037_29} highlight brain atrophy in NCCT. We only generated Med3D explainability maps for the NCCT + Clinical combination, as it was computationally expensive.
+
+% backbones combinations
+\begin{table}
+\caption{Test set performance across different backbones trained without any imaging-derived clinical features. The best backbone for each input combination is highlighted in bold. A random model has $0.67$ AUPRC and $0.50$ AUROC. CI, Confidence Interval; AUROC, Area Under the Receiver Operating Characteristic Curve; AUPRC, Area Under the Precision-Recall Curve; PPV, Positive Predictive Value; NPV, Negative Predictive Value. \label{backbonesnoradioresultssummary}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{lllllllll}
+    \toprule
+  
+    \makecell[l] {Models} & \makecell[l] {AUROC \\ (95\% CI)} & \makecell[l] {AUPRC \\ (95\% CI)} & \makecell[l] {F1 \\ (95\% CI)} & \makecell[l] {Accuracy \\ (95\% CI)} & \makecell[l] {PPV \\ (95\% CI)} & \makecell[l] {NPV \\ (95\% CI)} & \makecell[l] {Sensitivity \\ (95\% CI)} & \makecell[l] {Specificity \\ (95\% CI)} \\
+    \midrule
+        
+        \multicolumn{5}{l}{\textbf{NCCT+Clinical}}\\
+        
+        SEResNeXt & \textbf{0.74 (0.69-0.78)} &\textbf{0.85 (0.82-0.88)} & 0.70 (0.66-0.73) & 0.64 (0.60-0.68) & \textbf{0.81 (0.77-0.85)} & 0.47 (0.42-0.53) & 0.61 (0.57-0.66) & \textbf{0.70 (0.64-0.77)}\\
+
+        TranSOP & 0.73 (0.69-0.77) & 0.84 (0.81-0.88) & \textbf{0.74 (0.71-0.78)} & \textbf{0.68 (0.64-0.72)} & \textbf{0.81 (0.76-0.84)} & \textbf{0.51 (0.45-0.57)} & \textbf{0.69 (0.65-0.73)} & 0.66 (0.59-0.72) \\
+        
+        Med3D & 0.73 (0.69-0.77) & \textbf{0.85 (0.81-0.88)} & 0.71 (0.68-0.75) & 0.65 (0.62-0.69) & \textbf{0.81 (0.76-0.85)} & 0.48 (0.42-0.54) & 0.64 (0.59-0.68) & 0.69 (0.63-0.76)\\
+
+        \multicolumn{5}{l}{\textbf{CTA+Clinical}}\\
+
+        SEResNeXt & 0.73 (0.69-0.78) & \textbf{0.85 (0.81-0.88)} & 0.74 (0.71-0.78) & \textbf{0.68 (0.64-0.72)} & 0.81 (0.77-0.85) & \textbf{0.51 (0.45-0.57)} & 0.69 (0.65-0.73) & 0.66 (0.59-0.72)\\
+
+        TranSOP & 0.72 (0.68-0.76) & 0.84 (0.80-0.87) & \textbf{0.75 (0.72-0.78)} & \textbf{0.68 (0.64-0.72)} & 0.79 (0.75-0.83) & \textbf{0.51 (0.45-0.58)} & \textbf{0.72 (0.67-0.76)} & 0.61 (0.54-0.67)\\
+        
+        Med3D & \textbf{0.74 (0.70-0.78)} & 0.84 (0.81-0.88) & 0.73 (0.69-0.76) & 0.67 (0.63-0.71) & \textbf{0.82 (0.78-0.86}) & 0.50 (0.44-0.55) & 0.65 (0.61-0.70) & \textbf{0.71 (0.64-0.77)}\\
+
+        \multicolumn{5}{l}{\textbf{NCCT+CTA+Clinical}}\\
+        
+        SEResNeXt & \textbf{0.73 (0.69-0.77)} & \textbf{0.84 (0.81-0.88)} & 0.73 (0.69-0.76) & \textbf{0.67 (0.63-0.71)} & \textbf{0.82 (0.77-0.86)} & \textbf{0.50 (0.44-0.56)} & 0.66 (0.61-0.70) & \textbf{0.70 (0.63-0.76)} \\       
+
+        TranSOP & 0.72 (0.68-0.76) & \textbf{0.84 (0.80-0.87)} & \textbf{0.74 (0.70-0.77)} & \textbf{0.67 (0.64-0.71)} & 0.80 (0.76-0.84) & \textbf{0.50 (0.44-0.56)} & \textbf{0.69 (0.64-0.73)} & 0.64 (0.58-0.70)\\
+        
+        Med3D & 0.72 (0.68-0.76) & 0.83 (0.79-0.87) & 0.71 (0.67-0.74) & 0.64 (0.61-0.68) & 0.79 (0.75-0.84) & 0.47 (0.41-0.52) & 0.64 (0.59-0.68) & 0.66 (0.60-0.72)\\
+        
+    
+    \bottomrule
+  \end{tabular}
+  }}
+
+
+\end{table}
+
+
+% shap Med3D ncct+tabular
+\begin{figure}
+\centering
+\includegraphics[scale=0.5]{shap_Med3D_ncct_tabular_noradio_12037_29.png}
+\caption{SHAP explainability map for a test set patient correctly predicted to have a good outcome by the Med3D model combining NCCT and clinical data without imaging-derived features. The model highlights brain fissures and general brain atrophy as contributing to a bad outcome, but misses ischemic caudate and lentiform regions on the right side. It also attends to the edges of the brain. The patient is a $74$ year old female with a right side proximal M1 occlusion, and an ASPECTS of $8$.}
+\label{shap_Med3D_ncct_tabular_noradio_12037_29}
+\end{figure}
+
+
+
+
+\subsection{Effect of Data Size}
+Table \ref{moredataresultssummary} shows the performance of different models trained from scratch with larger training sets to predict the functional outcome. When trained with $D_m$ samples, logistic regression marginally improves AUROC and AUPRC. In the case of the multimodal models, training with more data improved the performance across all metrics except AUPRC and specificity. AUROC plateaued at $D_m$ and no longer improved when including more training samples. The explainability maps in Figure \ref{shap_simplecnn_ncct_cta_tabular_noradio_5048_small_mid_more} show that only the $D_l$ model slightly attends to ischemic tissue and the M1 segment on NCCT and CTA, respectively.
+
+
+\begin{table}
+    \caption{Test set performance across different training set sizes for Logistic Regression and the SimpleCNN model. Best split for each model highlighted in bold. ``All" refers to training with all $38$ clinical features. ``No Imaging" refers to training without the imaging-derived clinical features. A random model has $0.63$ AUPRC and $0.50$ AUROC. CI, Confidence Interval; AUROC, Area Under the Receiver Operating Characteristic Curve; AUPRC, Area Under the Precision-Recall Curve; PPV, Positive Predictive Value; NPV, Negative Predictive Value; LR, Logistic Regression. \label{moredataresultssummary}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{lllllllll}
+    \toprule
+  
+    \makecell[l] {Dataset} & \makecell[l] {AUROC \\ (95\% CI)} & \makecell[l] {AUPRC \\ (95\% CI)} & \makecell[l] {F1 \\ (95\% CI)} & \makecell[l] {Accuracy \\ (95\% CI)} & \makecell[l] {PPV \\ (95\% CI)} & \makecell[l] {NPV \\ (95\% CI)} & \makecell[l] {Sensitivity \\ (95\% CI)} & \makecell[l] {Specificity \\ (95\% CI)} \\
+    \midrule
+
+
+        \multicolumn{5}{l}{\textbf{Clinical (All)}}\\
+ 
+        $D_s$ & 0.74 (0.65-0.83) & 0.81 (0.72-0.90) & 0.77 (0.70-0.84) & 0.72 (0.65-0.79) &\textbf{ 0.80 (0.70-0.88)} & 0.61 (0.49-0.74) & 0.75 (0.66-0.84) & \textbf{0.66 (0.54-0.79)} \\
+
+        $D_m$ & \textbf{0.75 (0.66-0.83)} & 0.83 (0.75-0.90) & \textbf{0.79 (0.73-0.85)} & \textbf{0.73 (0.65-0.80)} & 0.76 (0.67-0.84) & \textbf{0.65 (0.51-0.79)} & \textbf{0.84 (0.76-0.91)} & 0.53 (0.40-0.66) \\
+
+        $D_l$ & 0.74 (0.66-0.82) & \textbf{0.84 (0.77-0.90)} & 0.77 (0.71-0.83) & 0.69 (0.62-0.77) & 0.73 (0.64-0.81) & 0.60 (0.44-0.74) & 0.82 (0.74-0.89) & 0.47 (0.34-0.61) \\
+
+        \multicolumn{5}{l}{\textbf{Clinical (No Imaging)}}\\
+
+        $D_s$ & 0.71 (0.62-0.80) & 0.80 (0.71-0.88) & 0.75 (0.67-0.81) &\textbf{ 0.69 (0.62-0.77)} & \textbf{0.78 (0.68-0.86)} & 0.57 (0.45-0.69) & 0.72 (0.63-0.81) & \textbf{0.64 (0.51-0.77)} \\
+
+        $D_m$ & \textbf{0.74 (0.65-0.82)} & 0.81 (0.72-0.90) & \textbf{0.77 (0.71-0.83)} & 0.68 (0.61-0.76) & 0.71 (0.62-0.79) & 0.60 (0.43-0.76) & 0.85 (0.77-0.91) & 0.40 (0.27-0.53) \\
+
+        $D_l$ & 0.73 (0.65-0.81) & \textbf{0.83 (0.75-0.90)} & \textbf{0.77 (0.71-0.83)} & 0.68 (0.61-0.76) & 0.71 (0.63-0.79) & \textbf{0.61 (0.44-0.77)} & \textbf{0.86 (0.78-0.93)}& 0.38 (0.25-0.51) \\
+
+        \multicolumn{5}{l}{\textbf{NCCT+CTA+Clinical (No Imaging)}}\\
+ 
+        $D_s$ & 0.66 (0.57-0.75) &\textbf{ 0.80 (0.71-0.87)} & 0.64 (0.56-0.72) & 0.58 (0.50-0.66) & 0.70 (0.60-0.79) & 0.44 (0.33-0.57) & 0.60 (0.51-0.70) & \textbf{0.55 (0.42-0.68)} \\
+
+        $D_m$ & \textbf{0.71 (0.61-0.79)} & \textbf{0.80 (0.71-0.88)} & 0.75 (0.68-0.82) & \textbf{0.67 (0.59-0.75)} & \textbf{0.72 (0.63-0.81)} & \textbf{0.56 (0.41-0.72)} & 0.80 (0.71-0.88) & 0.46 (0.33-0.59) \\
+
+        $D_l$ & 0.69 (0.59-0.78) & 0.79 (0.69-0.87) & \textbf{0.76 (0.69-0.83)} & 0.66 (0.58-0.73) & 0.68 (0.59-0.77) & \textbf{0.56 (0.37-0.75)} & \textbf{0.87 (0.80-0.94)} & 0.29 (0.16-0.42) \\
+        
+    \bottomrule
+  \end{tabular}
+  }}
+\end{table}
+
+
+
+% shap small vs mid vs more data
+\begin{figure}
+\centering
+\includegraphics[width=0.7\textwidth]{shap_simplecnn_ncct_cta_tabular_noradio_5048_small_mid_more}
+\caption{SHAP explainability maps when training from scratch with different training set sizes to predict the functional outcome. The patient is an $84$ year old male with a right side distal M1 occlusion, an ASPECTS of $3$, and a bad outcome. Pixels with positive SHAP values (red) contribute to a good outcome, while pixels with negative ones (blue) contribute to a bad outcome. The models trained with $D_s$ (top) and $D_m$ (middle) do not focus on ischemic tissue or areas with poor collateral circulation. The model trained with $D_l$ (bottom) slightly attends to ischemic tissue (red circle) on NCCT and the right M1 segment on CTA.}
+\label{shap_simplecnn_ncct_cta_tabular_noradio_5048_small_mid_more}
+\end{figure}
+
+
+
+
+
+\subsection{Effect of Pretraining}
+In Table \ref{pretrainingtasksummary}, we report multimodal model performance on the pretraining task. The model achieved $0.99$ AUROC and AUPRC when predicting the affected brain hemisphere. The explainability maps in Figures \ref{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_5048} and \ref{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_11013} show the model focusing on stroke features in NCCT and CTA scans. On NCCT, ischemic tissue and regions indicating brain atrophy are highlighted. As for CTA, the model focuses on poor collateral circulation in the affected hemisphere and occlusion location.
+
+Table \ref{maintasksummary} reports the performance of the functional outcome prediction task when fine-tuning the pretrained model and training from scratch. The pretrained model outperformed training from scratch by at least $4\%$ in AUROC, $3\%$ in AUPRC, and $10\%$ in specificity. Despite the improvement, the explainability maps in Figure \ref{shap_simplecnn_ncct_cta_tabular_noradio_5048_finetuned} show the model not attending to ischemic tissue on NCCT. On CTA, it attends to occlusion location but ignores regions with poor collateral circulation. 
+
+
+
+\begin{table}
+    % strokeside task
+    \caption{Test set performance on the pretraining task. A random model has $0.45$ AUPRC and $0.50$ AUROC. CI, Confidence Interval; AUROC, Area Under the Receiver Operating Characteristic Curve; AUPRC, Area Under the Precision-Recall Curve; PPV, Positive Predictive Value; NPV, Negative Predictive Value. \label{pretrainingtasksummary}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{lllllllll}
+    \toprule
+  
+    \makecell[l] {Models} & \makecell[l] {AUROC \\ (95\% CI)} & \makecell[l] {AUPRC \\ (95\% CI)} & \makecell[l] {F1 \\ (95\% CI)} & \makecell[l] {Accuracy \\ (95\% CI)} & \makecell[l] {PPV \\ (95\% CI)} & \makecell[l] {NPV \\ (95\% CI)} & \makecell[l] {Sensitivity \\ (95\% CI)} & \makecell[l] {Specificity \\ (95\% CI)} \\
+    \midrule
+        
+        SimpleCNN & 0.99 (0.97-1.0) & 0.99 (0.97-1.0) & 0.92 (0.86-0.96) & 0.92 (0.88-0.97) & 0.92 (0.86-0.98) & 0.92 (0.86-0.97) & 0.91 (0.83-0.97) & 0.94 (0.88-0.99) \\
+    
+    \bottomrule
+  \end{tabular}
+  }}
+\end{table}
+
+
+
+% mrs task
+\begin{table}
+\caption{Test set performance across different models predicting the functional outcome. Best model highlighted in bold. A random model has $0.63$ AUPRC and $0.50$ AUROC. CI, Confidence Interval; AUROC, Area Under the Receiver Operating Characteristic Curve; AUPRC, Area Under the Precision-Recall Curve; CNN, Convolutional Neural Network; PPV, Positive Predictive Value; NPV, Negative Predictive Value. \label{maintasksummary}}
+  {
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{lllllllll}
+    \toprule
+  
+    \makecell[l] {Models} & \makecell[l] {AUROC \\ (95\% CI)} & \makecell[l] {AUPRC \\ (95\% CI)} & \makecell[l] {F1 \\ (95\% CI)} & \makecell[l] {Accuracy \\ (95\% CI)} & \makecell[l] {PPV \\ (95\% CI)} & \makecell[l] {NPV \\ (95\% CI)} & \makecell[l] {Sensitivity \\ (95\% CI)} & \makecell[l] {Specificity \\ (95\% CI)} \\
+    \midrule
+
+        \multicolumn{5}{l}{\textbf{Scratch}}\\
+
+        SimpleCNN & 0.69 (0.59-0.78) & 0.79 (0.69-0.87) & \textbf{0.76 (0.69-0.83)} & 0.66 (0.58-0.73) & 0.68 (0.59-0.77) & \textbf{0.56 (0.37-0.75)} & \textbf{0.87 (0.80-0.94)} & 0.29 (0.16-0.42) \\
+        
+        SEResNeXt & 0.70 (0.61-0.78) & 0.82 (0.75-0.89) & 0.75 (0.69-0.82) & \textbf{0.67 (0.59-0.74)} & 0.71 (0.62-0.80) & 0.56 (0.41-0.71) & 0.80 (0.72-0.88) & 0.44 (0.31-0.57) \\
+
+        \multicolumn{5}{l}{\textbf{Pretrained}}\\
+        
+        SimpleCNN & \textbf{0.74 (0.65-0.82)} &\textbf{ 0.85 (0.77-0.90)} & 0.73 (0.65-0.80) & 0.66 (0.59-0.74) & \textbf{0.74 (0.65-0.82)} & 0.54 (0.41-0.67) & 0.73 (0.63-0.81) & \textbf{0.55 (0.42-0.67)} \\
+    
+    \bottomrule
+  \end{tabular}
+  }}
+\end{table}
+
+
+% shap strokeside
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_5048}
+\caption{SHAP explainability maps for the affected hemisphere pretraining task. The patient is an $84$ year old male with a right side distal M1 occlusion, an ASPECTS of $3$, and a bad outcome. Pixels with positive SHAP values (red) contribute to a left side stroke, while pixels with negative ones (blue) contribute to a right side stroke. The model weakly highlights ischemic regions (red circle) on NCCT. On CTA, the model correctly highlights the location of occlusion and subsequent poor collateral circulation.}
+\label{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_5048}
+\end{figure}
+
+% shap strokeside
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_11013}
+\caption{SHAP explainability maps for the affected hemisphere pretraining task. The patient is an $81$ year old male with a left side ICA occlusion, an ASPECTS of $7$, and a good outcome. The model slightly highlights ischemic regions (red circle) and regions showing brain atrophy on NCCT. On CTA, the model correctly highlights poor collateral circulation on the affected side.}
+\label{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_11013}
+\end{figure}
+
+% shap finetuned
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{shap_simplecnn_ncct_cta_tabular_noradio_5048_finetuned}
+\caption{SHAP explainability maps for the fine-tuned model predicting the functional outcome. The patient is an $84$ year old male with a right side distal M1 occlusion, an ASPECTS of $3$, and a bad outcome. Pixels with positive SHAP values (red) contribute to a good outcome, while pixels with negative ones (blue) contribute to a bad outcome. Despite the improved performance, the model did not attend to stroke features.}
+\label{shap_simplecnn_ncct_cta_tabular_noradio_5048_finetuned}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \clearpage %%Remove this from your manuscript
+
+
+% % Figure
+% \begin{figure}%[]
+%   \centering
+% %    \includegraphics{}
+%     \caption{}\label{fig1}
+% \end{figure}
+
+
+% \begin{table}%[]
+% \caption{}\label{tbl1}
+% \begin{tabular*}{\tblwidth}{@{}LL@{}}
+% \toprule
+%   &  \\ % Table header row
+% \midrule
+%  & \\
+%  & \\
+%  & \\
+%  & \\
+% \bottomrule
+% \end{tabular*}
+% \end{table}
+
+% Uncomment and use as the case may be
+%\begin{theorem} 
+%\end{theorem}
+
+% Uncomment and use as the case may be
+%\begin{lemma} 
+%\end{lemma}
+
+%% The Appendices part is started with the command \appendix;
+%% appendix sections are then done as normal sections
+%% \appendix
+
+
+
+
+\section{Discussion}
+
+\subsection{Minimal Improvement for the Multimodal Models}
+
+Across most metrics, the multimodal models outperformed logistic regression even after removing the imaging-derived variables and changing the imaging backbones. However, the improvement was small. TranSOP \citep{Samak2023}, which achieved a state-of-the-art performance of $0.85$ AUROC and a $12\%$ improvement in AUROC over training with only the clinical data, performed similarly to SEResNeXt on our external test set. This indicates that the large performance improvements reported by \cite{Bacchi2020} and \cite{Samak2023} may have been overly optimistic, probably due to small test sets and not externally validating the models on data collected from centers not used during training. Furthermore, this improvement is not explained by the models learning complementary information between CT and clinical data. As illustrated by the explainability maps, the models focused on irrelevant regions (e.g., edges) instead of ischemic tissue. This indicates that the apparent benefit of multimodal fusion in this setting stems primarily from the clinical data carrying redundant or more easily exploitable signal, rather than from the imaging backbone learning complementary stroke-specific representations.
+
+
+\subsection{Better Explainability without Imaging-Derived Features}
+
+Interestingly, performance without the tabular imaging-derived features (e.g., ASPECTS) stayed generally the same. For the multimodal models, removing the imaging-derived variables did not seem to affect performance except for the \textbf{NCCT+CTA+Clinical} model, which improved across all metrics. When comparing that model's explainability maps, we notice that the model highlights sulci, subarachnoid spaces, atrophy, and enlarged ventricles on NCCT as regions contributing to a bad outcome only when the imaging-derived features are removed. This suggests that removing the imaging-derived features can indeed help the model focus on important regions in the images.
+
+
+On the other hand, the minimal changes in performance for the logistic regression model comparing clinical to clinical + imaging -derived features are surprising. The SHAP analysis in Figure \ref{shap_lr_tabular_all_vs_noradio} showed that ASPECTS and the affected brain hemisphere contribute largely to the clinical outcome. One might have assumed that removing these important features would lead to worse performance. Perhaps the unchanged performance confirms that the current imaging-derived features are too simple to predict the functional outcome, and motivates the idea of training with raw CT images to learn better imaging features.
+
+
+
+
+\subsection{Better Performance with More Data}
+The improved model performance when training with more samples is consistent with \citep{TENIJENHUIS2026100260}. They trained using different proportions of their training set ($n=2050$) and showed that performance plateaus at $\sim760$ samples. Despite the potential bias in their results due to reporting the performance on the validation set, not the test set, we observe similar trends in both logistic regression and multimodal models. In the case of logistic regression, this is indicative of a ceiling on outcome prediction accuracy, whereby at some point, model performance does not improve despite more available data. On the other hand, the plateau shown by the multimodal model may be indicative of the model not paying attention to the CT images. One possible explanation is that it is easier for the model to learn the relationship between the clinical features and the outcome than CT and the outcome. Therefore, the model ends up focusing on the clinical data, learning similar relationships between the clinical features and the outcome as those learned by logistic regression, and being restricted to a similar performance ceiling as logistic regression. 
+
+
+Meanwhile, the explainability maps in Figure \ref{shap_simplecnn_ncct_cta_tabular_noradio_5048_small_mid_more} indicate that with more data, the model starts to slightly attend to ischemic regions on NCCT but still fails to attend to regions with poor collateral circulation on CTA. However, this slight improvement in the explainability maps did not translate into better performance.
+
+One of the challenges of training AI models is the size of the training data. When trained on small datasets, models tend to overfit and generalize poorly. This is especially prevalent when training with medical images, where the datasets are small and often come from a single center. In our case, we trained the models with as many as $\sim 900$ samples. While this is considered a relatively large number in ischemic stroke, AI models typically require orders of magnitude more to generalize. Therefore, truly understanding the effect of more data requires a larger sample size.
+
+
+\subsection{Better Performance with Pretraining}
+On the pretraining task, the model had a strong performance across all metrics. The explainability maps in Figures \ref{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_5048} and \ref{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_11013} confirm that the strong performance is due to the model attending to stroke features on both CT scans. On NCCT, the model attended to ischemic regions and enlarged sulci and subarachnoid spaces suggestive of brain atrophy. On CTA, it focused on regions with poor collateral circulation and the occlusion location. The sound explainability maps in the pretraining task confirm, to some extent, that the poor maps in the first set of experiments were not due to technical limitations. Instead, they were due to the model relying on the clinical data and ignoring the CT scans.
+
+Fine-tuning a pretrained model to predict the functional outcome improved performance across different metrics compared to training from scratch. This is likely due to pretraining on a stroke-related task. In particular, the improved specificity is crucial for detecting patients with bad outcomes before undergoing EVT. Despite the improved performance, the explainability maps in Figure \ref{shap_simplecnn_ncct_cta_tabular_noradio_5048_finetuned} showed that the model did not highlight ischemic tissue on NCCT. This is particularly surprising given that 1) prior to fine-tuning, the model focused on ischemic regions, and 2) we froze the backbone layers and only fine-tuned the final dense layers. In particular, freezing the backbone should have prevented the model from forgetting the learned features from CT during pretraining. One possible explanation can be extrapolated from the explainability maps of the pretraining task. In Figures \ref{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_5048} and \ref{shap_simplecnn_ncct_cta_tabular_noradio_strokeside_11013}, the model focuses on relevant stroke features. However, it also focuses on the edges of the image. During fine-tuning, the model likely learns spurious correlations between the irrelevant features (e.g., edges) and the functional outcome. Therefore, it ignores other useful features. This implies that the simple feature fusion strategy (i.e., summation) restricted the model from learning complex relationships between the imaging and the clinical features. 
+
+While the explainability maps for predicting the functional outcome are poor, the marginal performance improvement when pretraining compared to training from scratch is promising. One potential area of improvement is choosing a better pretraining task. In this work, we used predicting the affected brain hemisphere as the pretraining task. While it is simple and improves the learned features, it does not fully describe the stroke and leads to slightly noisy explainability maps. Pretraining tasks like segmenting ischemic tissue or predicting the total infarct volume, which has been shown by \citep{Ospel2024} to have a strong association with the functional outcome, can be explored as additional pretraining tasks to encourage models to learn relevant stroke-related features.
+
+\subsection{Limitations}
+Our work has several limitations. We specifically used the same feature fusion strategies used by the functional stroke outcome prediction literature to validate their reported improvements. However, the simple fusion strategies most likely encouraged the multimodal models to rely on the clinical data and ignore CT images even in the presence of useful imaging features. One potential solution is to use better feature fusion techniques. A technique like cross-attention can encourage models to learn complementary features across all modalities rather than relying on a single modality, especially since there is substantial shared information (e.g., brain anatomy) among the imaging modalities.
+
+While the SHAP explainability maps were qualitatively consistent across the $41$ samples, it was computationally expensive to generate maps for the rest of the dataset. Generating maps for a larger patient cohort is essential to validating our findings.
+
+Furthermore, the models were solely trained with acute ischemic stroke (AIS) patients. This restricted the models to a small number of training samples and potentially made it challenging for the models to learn how ischemic brains differ from healthy ones. A promising research direction would be to train models on a mixture of healthy and AIS patients. Including healthy samples during training has two potential benefits. First, it helps the model differentiate between healthy and ischemic brains, ultimately improving performance. Second, it improves the explainability of the model. 
+
+Finally, the nature of the functional outcome prediction task is a limitation of this research. We dichotomized the modified Rankin Scale (mRS) such that functionally independent patients (i.e., mRS $\leq 2$) have good outcomes. While this cut-off threshold is used in the majority of stroke literature, the poor performance of the models raises an interesting question. Is this the optimal threshold for selecting patients for EVT? One might argue that patients with mRS of 3 and 4 could be considered as having a satisfactory outcome due to the lack of total dependence (i.e., mRS $=5$) or death (i.e., mRS $=6$). Future work can explore the effect of changing the mRS cut-off threshold on model performance.
+
+\section{Conclusion}
+
+In this work, we highlighted some pitfalls of using multimodal AI models to predict the functional outcome. We showed that the reported improvements are artificial and that the models do not focus on relevant brain regions. This highlights the importance of not fully relying on performance metrics and using explainable AI methods to validate model learning. 
+
+We explored potential solutions to try and encourage the models to learn from the CT images. We showed that not including the imaging-derived features and increasing the number of samples can mitigate that to some extent. Finally, we showed that pretraining can be a promising approach that helps the model learn relevant stroke features from the images.
+
+
+
+\appendix
+\section{Model Architecture}
+\subsection{ResNeXt}
+We chose a 3D ResNeXt \cite{ResNeXt} with Squeeze-and-Excitation (SE) \cite{se} modules as the backbone for extracting features from the images. ResNeXt extends ResNet by using grouped convolutions to make the network more efficient. This reduces the high computational cost associated with training on 3D data, leading to faster convergence. Meanwhile, SE acts as a channel attention mechanism that helps the network capture the most important channels in a feature map. In total, the backbone had $29${\small,}$401${\small,}$840$ parameters with the final layer outputting $512$ features. The $512$ features are batch normalized, then fed to a classification head consisting of a dense layer, a ReLU, and a final dense layer that predicts the mRS.
+
+When combining NCCT with CTA, we use separate backbones for each scan type and concatenate the features after batch normalization. The concatenated features are then passed to the classification head for mRS prediction. Combining clinical data with one scan type follows a similar procedure. We feed the clinical data into a dense layer with $512$ output features and concatenate them with the imaging ones. When combining all data, we feed each input to its own backbone, concatenate, and then proceed to the classification head. Figure \ref{model_seresnext_multimodal} shows how we combine features in different training setups.
+
+ For the first set of experiments, we randomly sample a new HU window for each training sample while ensuring that the new window is narrower than the one used for calculating the global mean and standard deviation. This is mainly done to feed the model images of varying contrasts and reduce overfitting. During test time, we use the same HU windows used for calculating the global mean and standard deviation.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{model_seresnext_multimodal}
+\caption{Network architecture used when training the models. Each input is fed into a separate backbone (red, yellow, blue) that extracts a 512-dimensional feature vector. The features are concatenated and fed to a dense layer and a final classification layer (green). Backbones are enabled/disabled depending on which input data we are using. For example, we only use the red backbone when training on NCCT, the yellow and blue when training on clinical data and CTA, and all backbones when training on NCCT, CTA, and clinical data. SEResNeXt, Squeeze-and-Excitation ResNeXt.}
+\label{model_seresnext_multimodal}
+\end{figure}
+
+\subsection{SimpleCNN}
+We train a smaller model with a total of $604${\small,}$995$ parameters on the \textbf{NCCT + CTA + Clinical} combination. The imaging modalities are fed into separate backbones consisting of 3 blocks and a normalization layer. The first block has a convolutional layer with $32$ output channels and a $ 7 \times 7 \times 7 $ kernel, a leaky rectified linear unit (ReLU) activation, and a max pooling layer. The second block has a convolutional layer with $64$ output channels and a $ 5 \times 5 \times 5 $ kernel, a leaky ReLU, and a max pooling layer. The final block has a depthwise convolution \cite{depthwise_separable_conv} with $64$ output channels and $ 3 \times 3 \times 3 $ kernel, a convolutional layer with $1$ output channel and $ 1 \times 1 \times 1 $ kernel,  a leaky ReLU, and an adaptive average pooling layer that reduces output size to $ 8 \times 8 \times 8 $. The output is reshaped to a 512-dimensional feature vector and batch-normalized. The clinical features were fed into a backbone consisting of a dense layer with $512$ output features, a leaky ReLU, and a batch normalization layer. The output feature vectors from each backbone are summed and fed to a dense layer with $64$ output features, a leaky ReLU, and a final dense layer that predicts the dichotomized functional outcome, see Figure \ref{model_simplecnn}. The leaky ReLU activations had a $0.001$ negative slope, while the max pooling layers had a $ 3 \times 3 \times 3 $ kernel. We chose feature summation instead of concatenation to reduce the number of model parameters and train faster. Furthermore, Samak et al. \cite{Samak2023} showed that concatenation and summation performed similarly across different models, so any performance improvements should not be confounded by the way we combine the features.
+
+
+Furthermore, we feed the model three instances of the NCCT image. The first instance has a window width of $80$ HU, while the second and third instances have a window width of $40$ and $20$ HU, respectively. We stack the instances such that the shape of the NCCT input is $3 \times x \times y \times z$. The narrower windows better highlight ischemic tissue on NCCT. During model development, we found that the inclusion of the narrower windows improved the explainability maps and helped the model highlight ischemic tissue.
+
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{model_simplecnn}
+\caption{Model architecture used when training the multimodal model. Each input is fed into a separate backbone (red, yellow, blue) that extracts a 512-dimensional feature vector. The features are summed and fed to a dense layer, a leaky ReLU activation, and a final classification layer (green).}
+\label{model_simplecnn}
+\end{figure}
+
+\subsection{TranSOP}
+The TranSOP model developed by \citep{Samak2023} follows a similar setup to ours. They feed each input modality into a backbone that extracts 512-dimensional feature vectors. However, they use a Swin transformer \cite{liu2021Swin} imaging backbone instead of ResNeXt.
+
+\subsection{Med3D}
+Med3D \cite{Med3D} is a ResNet that was originally trained on $8$ datasets to segment different tumors and organs from CT and MR images. Similar to \citep{Ramos2022, TENIJENHUIS2026100260}, we used Med3D as an imaging backbone and fine-tuned the model to predict the functional outcome. 
+
+
+% To print the credit authorship contribution details
+\printcredits
+
+%% Loading bibliography style file
+%\bibliographystyle{model1-num-names}
+\bibliographystyle{cas-model2-names}
+
+% Loading bibliography database
+\bibliography{mybib}
+
+% Biography
+%\bio{}
+% Here goes the biography details.
+%\endbio
+
+%\bio{pic1}
+% Here goes the biography details.
+%\endbio
+
+\end{document}
+
