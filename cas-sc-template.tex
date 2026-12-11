@@ -199,9 +199,10 @@ Endovascular thrombectomy (EVT) is the most effective treatment for large vessel
 
 % Research highlights
 \begin{highlights}
-\item AI models mainly rely on clinical variables instead of images to predict ischemic stroke functional outcome
-\item Explainable AI methods are crucial for understanding model behaviour
-\item Removing imaging-derived variables helps models learn more meaningful representations from CT images
+\item Adding brain scans to clinical data did not improve stroke outcome prediction 
+\item Image attributions fell on signs of brain atrophy rather than on the stroke lesion 
+\item Removing ASPECTS, adding patients or pretraining did not make the scans useful 
+\item Models trained only on treated patients predict prognosis, not treatment benefit 
 \end{highlights}
 
 
@@ -776,7 +777,7 @@ Table \ref{maintasksummary} reports the performance of the functional outcome pr
 
 \subsection{Minimal Improvement for the Multimodal Models}
 
-Across most metrics, the multimodal models performed similarly to logistic regression, even after removing the imaging-derived variables and changing the imaging backbones. TranSOP \citep{Samak2023}, which achieved a state-of-the-art performance of $0.85$ AUROC and a $12\%$ improvement in AUROC over training with only the clinical data, performed similarly to SEResNeXt on our external test set. This indicates that the large performance improvements reported by \cite{Bacchi2020} and \cite{Samak2023} may have been overly optimistic, probably due to small test sets and not externally validating the models on data collected from centers not used during training. Furthermore, the explainability maps do not indicate that this improvement arises from complementary information about the acute lesion. Attributions on NCCT concentrated not on ischemic tissue but at interfaces between cerebrospinal fluid and parenchyma, namely the cortical surface, the sulci, and the ventricular margins. This pattern suggests that the models drew on the extent of cerebrospinal fluid spaces, that is, on brain atrophy. In a previous analysis of this cohort, atrophy on baseline NCCT was associated with worse 90-day outcome independently of age and final infarct volume (Benali et al., 2023). The modest benefit of multimodal fusion may therefore derive from information on premorbid brain health that chronological age and prestroke mRS capture only in part, the latter being narrowly distributed because the trial enrolled only patients who were functionally independent before the stroke \cite{Hill2020}
+Across most metrics, the multimodal models performed similarly to logistic regression, even after removing the imaging-derived variables and changing the imaging backbones used for feature extraction. TranSOP \citep{Samak2023}, which achieved a state-of-the-art performance of $0.85$ AUROC and a $12\%$ improvement in AUROC over training with only the clinical data, performed similarly to SEResNeXt on our external test set. This indicates that the large performance improvements reported by \cite{Bacchi2020} and \cite{Samak2023} may have been overly optimistic, probably due to small test sets and not externally validating the models on data collected from centers not used during training. Furthermore, the explainability maps do not indicate that this improvement arises from complementary information about the acute lesion. Attributions on NCCT concentrated not on ischemic tissue but at interfaces between cerebrospinal fluid and parenchyma, namely the cortical surface, the sulci, and the ventricular margins. This pattern suggests that the models drew on the extent of cerebrospinal fluid spaces, that is, on brain atrophy. In a previous analysis of this cohort, atrophy on baseline NCCT was associated with worse 90-day outcome independently of age and final infarct volume (Benali et al., 2023). The modest benefit of multimodal fusion may therefore derive from information on premorbid brain health that chronological age and prestroke mRS capture only in part, the latter being narrowly distributed because the trial enrolled only patients who were functionally independent before the stroke \citep{Hill2020}
 
 
 \subsection{Better Explainability without Imaging-Derived Features}
